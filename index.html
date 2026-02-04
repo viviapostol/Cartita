@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(circle at top, #ffc1d9, #ff7fb3);
+  overflow:hidden;
+  transition: background .6s ease;
+}
+
+body.dark{
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+}
+
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation: float 10s linear infinite;
+  opacity:.5;
+}
+
+@keyframes float{
+  from{ transform:translateY(110vh); opacity:0 }
+  10%{opacity:.6}
+  to{ transform:translateY(-20vh); opacity:0 }
+}
+
+.wrap{
+  z-index:1;
+  background:rgba(255,255,255,.25);
+  backdrop-filter: blur(10px);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  text-align:center;
+  width:360px;
+}
+
+h1{
+  margin:0 0 16px;
+  color:white;
+}
+
+.envelope-area{
+  position:relative;
+  height:240px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.envelope{
+  width:320px;
+  height:200px;
+  background:#f2c94c;
+  border-radius:18px;
+  position:relative;
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:110px;
+  background:rgba(255,255,255,.25);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: top;
+  transition: transform .6s ease;
+}
+
+.paper{
+  position:absolute;
+  left:20px;
+  right:20px;
+  bottom:18px;
+  height:0;
+  background:white;
+  border-radius:14px;
+  padding:0 14px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  transition: all .6s ease;
+}
+
+.paper.open{
+  height:210px;
+  padding:14px;
+}
+
+.paper h2{
+  margin:6px 0 10px;
+  color:#333;
+}
+
+.paper p{
+  color:#444;
+  font-size:15px;
+  line-height:1.4;
+}
+
+.pulse{
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+.buttons{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:12px 22px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.yes{
+  background:white;
+  color:#d6336c;
+}
+
+.no{
+  background:rgba(255,255,255,.3);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <h1>¿Querés ser mi San Valentín? 💗</h1>
+
+  <div class="envelope-area">
+    <div class="envelope">
+      <div class="flap" id="flap"></div>
+      <div class="paper" id="paper">
+        <h2 id="title"></h2>
+        <p id="text"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="yes" id="yes">Sí 💘</button>
+    <button class="no" id="no">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const hearts = document.getElementById("hearts");
+
+function spawnHearts(type="💗"){
+  hearts.innerHTML="";
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent=type;
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=8+Math.random()*8+"s";
+    hearts.appendChild(h);
+  }
+}
+
+spawnHearts("💗");
+
+const flap=document.getElementById("flap");
+const paper=document.getElementById("paper");
+const title=document.getElementById("title");
+const text=document.getElementById("text");
+
+document.getElementById("yes").onclick=()=>{
+  document.body.classList.remove("dark");
+  spawnHearts("💗");
+  flap.style.transform="rotateX(160deg)";
+  paper.classList.add("open");
+  title.textContent="Te voy a llenar de besitos 💋💋";
+  text.innerHTML=`sos el mejor y sos muy lindo 😳💘<br><br>
+   🥺 <span class="pulse">💗</span>`;
+};
+
+document.getElementById("no").onclick=()=>{
+  document.body.classList.add("dark");
+  spawnHearts("💔");
+  flap.style.transform="rotateX(160deg)";
+  paper.classList.add("open");
+  title.textContent="Ok…";
+  text.innerHTML=`me odias <br><br>
+  pero si no podés o no quieres lo entiendo, igual te voy a llenar de besitos 💋😳`;
+};
+</script>
+
+</body>
+</html>
